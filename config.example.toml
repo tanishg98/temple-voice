@@ -1,0 +1,47 @@
+# Copy to config.toml and edit. Every key is optional.
+
+source = "temple"            # temple | mic | macaccel | wav | sim
+wake = ["rocketizer", "hey rocketizer", "ok rocketizer", "hey rocket", "रॉकेटाइज़र", "रोकेटाइजर"]
+speak = true                 # read answers aloud with macOS `say`
+sessions_dir = "sessions"
+record_all = true            # keep the whole stream as session.wav (not only commands)
+
+[rocketizer]
+base = "http://127.0.0.1:4820"
+user_id = "nikhil"           # whose access Rocketizer answers with
+scope = "company"
+# webhook = "http://127.0.0.1:5678/webhook/voice"   # send commands anywhere else instead
+
+[stt]
+engine = "whisper"           # whisper (faster-whisper, best) | sherpa (no Hugging Face needed)
+model = "small.en"           # tiny.en / base.en / small.en / medium.en / distil-large-v3
+compute_type = "int8"
+language = "en"              # "en" = always write English (also for Hinglish with a multilingual model), "hi"/"auto" = Hindi script
+# engine = "sherpa"
+# model_dir = "models/sherpa-onnx-whisper-base.en"
+
+[corrections]                # misheard word = what you meant (adds to templevoice/vocab.py)
+# "tush are" = "Tushar"
+
+[vad]
+start_db = 9.0               # how far above background noise counts as speech
+hang_ms = 700                # pause length that ends an utterance
+
+[mic]
+# device = "AirPods"         # name or index; default input if not set
+
+[temple]
+name = "temple"              # part of the BLE name, or set address = "XX:XX..." / macOS UUID
+# Fill these in from `temple-voice sniff` + `temple-voice guess` (docs/REVERSE_ENGINEERING.md):
+characteristics = []         # e.g. ["0000fff1-0000-1000-8000-00805f9b34fb"]
+sample_rate = 3200           # accelerometer samples per second per axis
+sensors = 2                  # Temple has two accelerometers
+highpass = 80
+# enable_writes = [{ char = "0000fff2-...", hex = "01" }]   # if streaming must be switched on
+
+[temple.decoder]
+header = 0
+footer = 0
+dtype = "i16"
+endian = "little"
+channels = 6

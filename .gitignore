@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+models/
+sessions/
+dumps/
+tests/fixtures/*.wav
+.pytest_cache/
+config.local.toml
+*.egg-info/
+evals/audio/
+evals/*.partial.jsonl
